@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syobon Action (しょぼんのアクション)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #aaa;
+    font: 13px/1.6 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  #screen { image-rendering: pixelated; image-rendering: crisp-edges; cursor: none;
+    width: min(96vw, calc((100vh - 60px) * 480 / 420)); aspect-ratio: 480 / 420; background: #000; }
+  #help { text-align: center; }
+  kbd { border: 1px solid #555; border-radius: 3px; padding: 0 4px; color: #ddd; }
+  #loading { position: absolute; color: #fff; }
+</style>
+</head>
+<body>
+<div id="loading">Loading...</div>
+<canvas id="screen" width="480" height="420"></canvas>
+<div id="help">
+  <kbd>←</kbd><kbd>→</kbd> 移動 / <kbd>Z</kbd><kbd>↑</kbd> ジャンプ / <kbd>↓</kbd> 土管 /
+  <kbd>Enter</kbd> スタート / <kbd>1</kbd>〜<kbd>9</kbd> ステージ選択(タイトル) / <kbd>0</kbd> ランダム /
+  <kbd>Space</kbd> 倍速 / <kbd>O</kbd> 自殺 / <kbd>F1</kbd> タイトルへ / <kbd>Esc</kbd> 終了
+</div>
+<script src="js/assets.js"></script>
+<script src="js/dxlib.js"></script>
+<script src="js/main.js"></script>
+<script src="js/loadg.js"></script>
+<script>
+  "use strict";
+  main().catch((e) => { console.error(e); document.getElementById('loading').textContent = 'Error: ' + e.message; });
+</script>
+</body>
+</html>
